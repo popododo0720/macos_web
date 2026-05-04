@@ -1,0 +1,864 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+@import "tailwindcss";
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-x: hidden;
+  height: 100dvh;
+  background-image: url("/images/wallpaper.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+@theme {
+  --font-georama: "Georama", sans-serif;
+  --font-roboto: "Roboto Mono", monospace;
+  --font-script: "Great Vibes", cursive;
+  --breakpoint-3xl: 1920px;
+  --color-shell-ink: rgb(14 23 42);
+  --color-shell-soft-ink: rgb(71 85 105);
+  --color-shell-glass: rgb(255 255 255 / 0.42);
+  --color-shell-glass-strong: rgb(255 255 255 / 0.64);
+  --color-shell-glass-border: rgb(255 255 255 / 0.56);
+  --color-shell-shadow: rgb(15 23 42 / 0.22);
+  --color-shell-accent: rgb(56 189 248);
+  --color-shell-accent-deep: rgb(14 165 233);
+  --color-shell-night: rgb(15 23 42 / 0.32);
+  --color-shell-hero: rgb(255 255 255);
+  --color-shell-hero-shadow: rgb(8 17 47 / 0.36);
+  --radius-shell: 1.5rem;
+  --radius-dock: 1.75rem;
+  --text-desktop-hero-platform: clamp(2.75rem, 4vw, 4.75rem);
+  --text-desktop-hero-script: clamp(7rem, 15vw, 15rem);
+  --shadow-shell-glass: 0 1.5rem 5rem rgb(15 23 42 / 0.24);
+  --shadow-dock-glow: 0 1.25rem 4rem rgb(15 23 42 / 0.34);
+  --shadow-hero-glow: 0 1rem 3.75rem var(--color-shell-hero-shadow);
+}
+
+@utility flex-center {
+  @apply flex items-center justify-center;
+}
+
+@utility col-center {
+  @apply flex flex-col items-center justify-center;
+}
+
+@utility abs-center {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+@layer base {
+  main {
+    @apply h-dvh w-full overflow-hidden;
+  }
+
+  nav {
+    @apply flex justify-between items-center bg-white/50 backdrop-blur-3xl p-2 px-5 select-none;
+
+    div {
+      @apply flex items-center max-sm:w-full max-sm:justify-center gap-5;
+
+      &:last-child {
+        @apply max-sm:hidden;
+      }
+    }
+
+    ul {
+      @apply flex items-center gap-5 max-sm:hidden;
+
+      p {
+        @apply text-sm cursor-pointer hover:underline transition-all;
+      }
+    }
+
+    time {
+      @apply text-sm font-medium text-black;
+    }
+  }
+}
+
+@layer components {
+  .icon {
+    @apply p-1 hover:bg-gray-200 rounded hover:cursor-default;
+  }
+
+  #welcome {
+    @apply text-gray-200 flex flex-col justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none max-sm:h-screen max-sm:w-full max-sm:px-10;
+
+    .small-screen {
+      @apply sm:hidden m-7 bg-red-300/20 backdrop-blur-lg p-3 rounded-md absolute top-10;
+
+      p {
+        @apply flex-1 text-[16px] text-center font-roboto text-gray-400;
+      }
+    }
+  }
+
+  #dock {
+    @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+
+    .dock-container {
+      @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+    }
+
+    .tooltip {
+      @apply !py-1 !px-3 !w-fit !text-center !text-xs !rounded-md !bg-blue-200 !text-blue-900 !shadow-2xl;
+    }
+
+    .dock-icon {
+      @apply size-14 3xl:size-20 cursor-pointer;
+
+      img {
+        @apply object-cover object-center;
+      }
+    }
+  }
+
+
+
+  .desktop-shell {
+    @apply relative h-dvh w-full max-w-full overflow-hidden bg-shell-ink font-georama text-shell-ink;
+  }
+
+  .desktop-shell__wallpaper {
+    @apply absolute inset-0 bg-[url('/images/wallpaper.png')] bg-cover bg-center;
+  }
+
+  .desktop-stage {
+    @apply relative z-10 flex h-full min-w-0 items-center justify-center px-6 text-center max-sm:px-4;
+  }
+
+  .desktop-note {
+    @apply w-full max-w-6xl select-none;
+  }
+
+  .desktop-note__title {
+    @apply flex flex-col items-center justify-center text-shell-hero;
+    text-shadow: var(--shadow-hero-glow);
+  }
+
+  .desktop-note__platform {
+    @apply block font-georama text-desktop-hero-platform font-normal leading-none tracking-[-0.045em];
+  }
+
+  .desktop-note__script {
+    @apply -mt-2 block font-script text-desktop-hero-script font-normal leading-[0.78] tracking-[-0.04em] max-sm:-mt-1;
+  }
+
+  .desktop-note {
+    @apply relative z-10;
+  }
+
+  .desktop-icons {
+    @apply pointer-events-none absolute inset-0 z-0 max-sm:hidden;
+  }
+
+  .desktop-icon {
+    @apply pointer-events-auto absolute flex w-24 flex-col items-center rounded-xl border-0 bg-transparent p-2 text-white outline-none transition duration-200 hover:bg-shell-glass focus-visible:bg-shell-glass focus-visible:ring-2 focus-visible:ring-shell-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white/40;
+  }
+
+  .desktop-icon[data-position="project-one"] {
+    @apply left-12 top-20 max-lg:left-6;
+  }
+
+  .desktop-icon[data-position="project-two"] {
+    @apply right-14 top-28 max-lg:right-6;
+  }
+
+  .desktop-icon[data-position="project-three"] {
+    @apply bottom-44 left-20 max-lg:left-8;
+  }
+
+  .desktop-icon[data-position="resume"] {
+    @apply bottom-40 right-24 max-lg:right-8;
+  }
+
+  .desktop-icon img {
+    @apply size-16 object-contain drop-shadow-md transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105 group-focus-visible:-translate-y-1 group-focus-visible:scale-105;
+  }
+
+  .desktop-icon__label {
+    @apply mt-1 flex flex-col items-center rounded-md px-1 py-0.5 text-center font-roboto text-xs font-semibold leading-tight text-white drop-shadow-md transition-colors duration-200 group-hover:bg-shell-accent-deep group-focus-visible:bg-shell-accent-deep;
+  }
+
+  .menu-bar {
+    @apply fixed left-0 right-0 top-0 z-50 flex h-9 min-w-0 select-none items-center justify-between gap-2 border-b border-shell-glass-border bg-shell-glass px-5 text-shell-ink shadow-sm backdrop-blur-3xl max-sm:px-3;
+  }
+
+  .menu-bar__cluster {
+    @apply flex items-center gap-4;
+  }
+
+  .menu-bar__mark {
+    @apply flex size-6 items-center justify-center rounded-full bg-shell-glass-strong p-1 shadow-sm;
+  }
+
+  .menu-bar__mark img {
+    @apply size-full object-contain;
+  }
+
+  .menu-bar__app-name {
+    @apply text-sm font-bold tracking-tight;
+  }
+
+  .menu-bar__nav {
+    @apply flex items-center gap-1 bg-transparent p-0 max-md:hidden;
+  }
+
+  .menu-bar__item {
+    @apply rounded-md px-2 py-1 text-sm font-medium text-shell-ink transition-colors duration-200 hover:bg-shell-glass-strong;
+  }
+
+  .menu-bar__status {
+    @apply gap-3 font-roboto text-xs font-semibold max-sm:gap-2;
+  }
+
+  .menu-bar__status-icon {
+    @apply size-4 object-contain;
+  }
+
+  .menu-bar__battery {
+    @apply relative h-3 w-7 rounded-sm border border-shell-ink/70 bg-shell-glass-strong p-0.5;
+  }
+
+  .menu-bar__battery::after {
+    @apply absolute -right-1 top-1/2 h-1.5 w-0.5 -translate-y-1/2 rounded-r-sm bg-shell-ink/70 content-[''];
+  }
+
+  .menu-bar__battery span {
+    @apply block h-full w-full rounded-[0.125rem] bg-shell-accent-deep;
+  }
+
+  .desktop-dock {
+    @apply fixed bottom-5 left-1/2 z-50 max-w-[calc(100vw-1rem)] -translate-x-1/2 select-none max-sm:bottom-3;
+  }
+
+  .desktop-dock .dock-container {
+    @apply flex max-w-full items-end gap-3 overflow-x-auto rounded-dock border border-shell-glass-border bg-shell-glass px-4 py-3 shadow-dock-glow backdrop-blur-3xl max-sm:gap-2 max-sm:px-3 max-sm:py-2;
+  }
+
+  .dock-item {
+    @apply relative flex flex-col items-center rounded-2xl border-0 bg-transparent p-0 outline-none transition-transform duration-300 ease-out hover:-translate-y-2 hover:scale-110 focus-visible:-translate-y-2 focus-visible:scale-110 focus-visible:ring-2 focus-visible:ring-shell-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white/40;
+  }
+
+  .dock-item__tooltip {
+    @apply pointer-events-none absolute -top-10 rounded-lg bg-shell-glass-strong px-3 py-1 font-roboto text-xs font-semibold text-shell-ink opacity-0 shadow-lg backdrop-blur-xl transition-all duration-200 group-hover:-translate-y-1 group-hover:opacity-100 group-focus-visible:-translate-y-1 group-focus-visible:opacity-100;
+  }
+
+  .dock-item__icon {
+    @apply flex size-14 flex-none items-center justify-center rounded-2xl border border-shell-glass-border bg-shell-glass-strong p-2 shadow-lg transition-shadow duration-300 group-hover:shadow-shell-glass max-sm:size-11;
+  }
+
+  .dock-item__icon img {
+    @apply size-full object-contain drop-shadow-md;
+  }
+
+  .dock-item__fallback {
+    @apply flex size-full items-center justify-center rounded-xl bg-shell-accent font-roboto text-xl font-bold text-shell-ink;
+  }
+
+  .dock-item__indicator {
+    @apply mt-1 size-1.5 rounded-full bg-shell-glass-strong;
+  }
+
+  .window-wrapper {
+    @apply absolute w-[min(34rem,calc(100vw-2rem))] max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-shell-glass-border bg-white/80 text-slate-900 shadow-2xl shadow-black/30 outline-none backdrop-blur-3xl focus-visible:ring-2 focus-visible:ring-shell-accent/70;
+  }
+
+  .window-wrapper__titlebar {
+    @apply flex cursor-default select-none items-center justify-between border-b border-white/50 bg-white/60 px-4 py-3 max-sm:px-3;
+  }
+
+  .window-wrapper__controls {
+    @apply flex items-center gap-2;
+  }
+
+  .window-wrapper__control {
+    @apply size-4 rounded-full border-0 p-0 transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-700/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white/70;
+  }
+
+  .window-wrapper__control--close {
+    @apply bg-[#ff6157];
+  }
+
+  .window-wrapper__control--minimize {
+    @apply bg-[#ffc030];
+  }
+
+  .window-wrapper__control--maximize {
+    @apply bg-[#2acb42] opacity-80;
+  }
+
+  .window-wrapper__titlebar h2 {
+    @apply absolute left-1/2 -translate-x-1/2 text-sm font-bold text-slate-600;
+  }
+
+  .window-wrapper__spacer {
+    @apply w-14;
+  }
+
+  .window-wrapper__content {
+    @apply max-h-[60vh] overflow-auto p-6 max-sm:max-h-[calc(100dvh-12rem)] max-sm:p-4;
+  }
+
+  .window-content-stack {
+    @apply space-y-4 text-sm leading-6 text-slate-700;
+  }
+
+  .window-terminal-line {
+    @apply rounded-xl bg-slate-950 px-4 py-3 font-roboto text-xs text-emerald-300;
+  }
+
+  .project-grid {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+
+  .project-card {
+    @apply rounded-xl border border-slate-200 bg-white/70 p-4;
+  }
+
+  .project-card h3 {
+    @apply font-bold text-slate-900;
+  }
+
+  .project-card p {
+    @apply mt-2 text-sm text-slate-600;
+  }
+
+  .contact-link {
+    @apply inline-flex w-fit rounded-xl bg-blue-600 px-4 py-2 font-bold text-white;
+  }
+
+  .terminal-panel {
+    @apply space-y-2 rounded-xl bg-slate-950 p-5 font-roboto text-sm text-green-300;
+  }
+
+
+  #window-controls {
+    @apply flex gap-2;
+
+    .close {
+      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+    }
+
+    .minimize {
+      @apply size-3.5 rounded-full bg-[#ffc030];
+    }
+
+    .maximize {
+      @apply size-3.5 rounded-full bg-[#2acb42];
+    }
+  }
+
+  #window-header {
+    @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+  }
+
+  #safari {
+    @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    .search {
+      @apply flex items-center gap-3 w-2/3 bg-white border border-gray-300 rounded-lg px-3 py-2;
+
+      input {
+        @apply placeholder:text-gray-400;
+      }
+    }
+
+    .blog {
+      @apply bg-white p-10 max-w-3xl mx-auto;
+
+      h2 {
+        @apply text-xl font-bold text-pink-600 mb-10;
+      }
+
+      .blog-post {
+        @apply grid grid-cols-12 space-x-5;
+
+        img {
+          @apply size-full rounded-md object-cover;
+        }
+
+        .content {
+          @apply col-span-10 space-y-3;
+
+          p {
+            @apply text-xs text-gray-500;
+          }
+
+          h3 {
+            @apply font-semibold text-base text-gray-800;
+          }
+
+          a {
+            @apply text-blue-600 text-xs hover:underline flex items-center gap-3;
+          }
+        }
+      }
+    }
+  }
+
+  #terminal {
+    @apply w-xl absolute top-32 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    h2 {
+      @apply font-bold text-sm text-center w-full;
+    }
+
+    .techstack {
+      @apply text-sm font-roboto p-5;
+
+      .label {
+        @apply flex items-center ms-10 mt-7;
+      }
+
+      .content {
+        @apply py-5 my-5 border-y border-dashed space-y-1;
+
+        li {
+          .check {
+            @apply text-[#00A154] w-5;
+          }
+
+          h3 {
+            @apply font-semibold text-[#00A154] w-32 ms-5;
+          }
+
+          ul {
+            @apply flex items-center gap-3;
+          }
+        }
+      }
+
+      .footnote {
+        @apply text-[#00A154] space-y-1;
+
+        p {
+          @apply flex items-center;
+
+          svg {
+            @apply w-5 me-5;
+          }
+        }
+      }
+    }
+  }
+
+  #contact {
+    @apply max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    h2 {
+      @apply font-bold text-sm text-center w-full;
+    }
+
+    h3 {
+      @apply text-xl font-semibold;
+    }
+
+    ul {
+      @apply flex items-center gap-3;
+
+      li {
+        @apply rounded-lg p-3 w-60 hover:-translate-y-0.5 hover:scale-105 origin-center transition-all duration-300;
+
+        a {
+          @apply space-y-5;
+        }
+
+        p {
+          @apply font-semibold text-sm text-white;
+        }
+      }
+    }
+  }
+
+  #photos {
+    @apply max-w-3xl absolute top-96 left-1/2 -translate-y-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    .sidebar {
+      @apply w-3/12 flex-none bg-gray-50 border-r border-gray-200 flex flex-col p-5;
+
+      h2 {
+        @apply text-xs font-medium text-gray-400 mb-1;
+      }
+
+      ul {
+        li {
+          @apply flex space-y-1 items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
+
+          &:first-child {
+            @apply bg-blue-100 text-blue-700;
+          }
+
+          img {
+            @apply w-4;
+          }
+
+          p {
+            @apply text-sm font-medium;
+          }
+        }
+      }
+    }
+
+    .gallery {
+      @apply p-5;
+
+      ul {
+        @apply grid grid-cols-5 grid-rows-5 gap-2.5;
+
+        li {
+          img {
+            @apply size-full object-cover rounded-lg;
+          }
+
+          &:first-child {
+            @apply row-start-1 row-span-3 col-start-1 col-span-3;
+          }
+
+          &:nth-child(2) {
+            @apply row-start-1 row-span-3 col-start-4 col-span-2;
+          }
+
+          &:nth-child(3) {
+            @apply row-start-4 row-span-2 col-start-3 col-span-3;
+          }
+
+          &:last-child {
+            @apply row-start-4 row-span-2 col-start-1 col-span-2;
+          }
+        }
+      }
+    }
+  }
+
+  #resume {
+    @apply w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    #window-header {
+      h2 {
+        @apply font-bold text-sm text-center flex-1;
+      }
+    }
+  }
+
+  #finder {
+    @apply absolute w-3xl left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
+
+    .sidebar {
+      @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3;
+
+      h3 {
+        @apply text-xs font-medium text-gray-400 mb-1;
+      }
+
+      ul {
+        @apply space-y-1;
+
+        .active {
+          @apply bg-blue-100 text-blue-700;
+        }
+
+        .not-active {
+          @apply text-gray-700 hover:bg-gray-200;
+        }
+
+        li {
+          @apply flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
+        }
+      }
+    }
+
+    .content {
+      @apply flex-1 p-8 bg-white max-w-2xl relative;
+
+      li {
+        @apply absolute flex items-center flex-col gap-3;
+
+        img {
+          @apply object-contain object-center size-16 relative group-hover:scale-105;
+        }
+
+        p {
+          @apply text-sm text-center font-medium w-40;
+        }
+      }
+    }
+  }
+
+  #txtfile {
+    @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    h2 {
+      @apply font-bold text-sm text-center w-full;
+    }
+  }
+
+  #imgfile {
+    @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+    #window-header {
+      p {
+        @apply font-bold text-[#5f6266];
+      }
+    }
+
+    .preview {
+      @apply p-2 bg-gray-200 max-h-[70vh];
+
+      img {
+        @apply w-full h-fit object-contain object-center;
+      }
+    }
+  }
+
+  #home {
+    @apply relative z-0 max-sm:hidden;
+
+    ul {
+      li {
+        @apply absolute z-0 select-none flex items-center flex-col;
+
+        img {
+          @apply group-hover:bg-gray-950/10 p-1 rounded-md;
+        }
+
+        p {
+          @apply text-sm text-white text-center px-1 rounded-md group-hover:bg-blue-500 transition-colors max-w-40;
+        }
+      }
+    }
+  }
+
+
+  .portfolio-window {
+    @apply space-y-5 text-shell-ink;
+  }
+
+  .portfolio-window__header {
+    @apply space-y-2;
+  }
+
+  .portfolio-window__eyebrow {
+    @apply font-roboto text-xs font-bold uppercase tracking-[0.28em] text-shell-accent-deep;
+  }
+
+  .portfolio-window h3 {
+    @apply text-2xl font-black leading-tight tracking-tight text-shell-ink max-sm:text-xl;
+  }
+
+  .portfolio-window__body {
+    @apply font-roboto text-sm leading-6 text-shell-soft-ink max-sm:text-[0.9375rem];
+  }
+
+  .portfolio-about__hero {
+    @apply flex items-center gap-5 rounded-2xl border border-shell-glass-border bg-shell-glass p-4 shadow-lg backdrop-blur-2xl max-sm:items-start max-sm:gap-3;
+  }
+
+  .portfolio-about__photo {
+    @apply size-24 flex-none rounded-2xl border border-shell-glass-border object-cover shadow-shell-glass max-sm:size-20;
+  }
+
+  .portfolio-about__intro {
+    @apply min-w-0 space-y-2;
+  }
+
+  .portfolio-about__title {
+    @apply font-roboto text-sm font-semibold text-shell-soft-ink;
+  }
+
+  .portfolio-tags {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .portfolio-tags li {
+    @apply rounded-full border border-shell-glass-border bg-shell-glass-strong px-3 py-1 font-roboto text-xs font-semibold text-shell-soft-ink shadow-sm;
+  }
+
+  .portfolio-projects__grid {
+    @apply grid gap-4;
+  }
+
+  .portfolio-project-card {
+    @apply overflow-hidden rounded-2xl border border-shell-glass-border bg-shell-glass-strong shadow-lg backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1;
+  }
+
+  .portfolio-project-card img {
+    @apply h-36 w-full object-cover max-sm:h-28;
+  }
+
+  .portfolio-project-card__content {
+    @apply space-y-3 p-4;
+  }
+
+  .portfolio-contact__hero {
+    @apply grid items-center gap-4 rounded-2xl border border-shell-glass-border bg-shell-glass p-4 shadow-lg backdrop-blur-2xl sm:grid-cols-[1fr_auto];
+  }
+
+  .portfolio-contact__image {
+    @apply h-28 w-32 rounded-2xl border border-shell-glass-border bg-shell-glass-strong object-cover shadow-lg max-sm:h-24 max-sm:w-full;
+  }
+
+  .portfolio-project-card h4 {
+    @apply text-lg font-black tracking-tight text-shell-ink;
+  }
+
+  .portfolio-project-card p {
+    @apply font-roboto text-sm leading-6 text-shell-soft-ink max-sm:text-[0.9375rem];
+  }
+
+  .portfolio-contact__form {
+    @apply grid gap-4 rounded-2xl border border-shell-glass-border bg-shell-glass p-4 backdrop-blur-2xl;
+  }
+
+  .portfolio-contact__form label {
+    @apply grid gap-2 font-roboto text-xs font-bold uppercase tracking-[0.18em] text-shell-soft-ink;
+  }
+
+  .portfolio-contact__form input,
+  .portfolio-contact__form textarea {
+    @apply w-full rounded-xl border border-shell-glass-border bg-white/70 px-3 py-2 font-roboto text-sm font-medium normal-case tracking-normal text-shell-ink outline-none transition focus:border-shell-accent focus:ring-2 focus:ring-shell-accent/30;
+  }
+
+  .portfolio-contact__form textarea {
+    @apply resize-none;
+  }
+
+  .portfolio-contact__form button {
+    @apply w-fit rounded-xl bg-shell-accent-deep px-4 py-2 font-roboto text-sm font-bold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-shell-accent/40;
+  }
+
+  .portfolio-contact__footer {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .contact-link {
+    @apply inline-flex w-fit rounded-xl bg-shell-ink px-4 py-2 font-roboto text-sm font-bold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .portfolio-socials {
+    @apply flex items-center gap-2;
+  }
+
+  .portfolio-socials a {
+    @apply flex size-11 items-center justify-center rounded-xl border border-shell-glass-border bg-shell-glass-strong shadow-sm transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .portfolio-socials img {
+    @apply size-5 object-contain;
+  }
+
+  .portfolio-terminal {
+    @apply overflow-hidden rounded-2xl border border-shell-glass-border bg-slate-950 font-roboto text-green-300 shadow-shell-glass;
+  }
+
+  .portfolio-terminal__toolbar {
+    @apply flex items-center justify-between border-b border-white/10 bg-white/5 px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400;
+  }
+
+  .portfolio-terminal__screen {
+    @apply min-h-72 space-y-2 overflow-auto p-5 text-sm max-sm:min-h-56 max-sm:p-4 max-sm:text-xs;
+  }
+
+  .portfolio-terminal__line {
+    @apply overflow-hidden whitespace-nowrap;
+    animation: terminal-reveal 600ms steps(24, end) both;
+  }
+
+  .portfolio-terminal__prompt {
+    @apply text-shell-accent;
+    animation: terminal-blink 1s steps(2, start) infinite;
+  }
+
+  .portfolio-resume__header {
+    @apply flex items-center gap-4 rounded-2xl border border-shell-glass-border bg-shell-glass p-4 shadow-lg backdrop-blur-2xl;
+  }
+
+  .portfolio-resume__icon {
+    @apply size-16 flex-none rounded-2xl border border-shell-glass-border bg-shell-glass-strong object-contain p-2 shadow-lg;
+  }
+
+  .portfolio-resume__viewer {
+    @apply h-80 w-full rounded-2xl border border-shell-glass-border bg-white/70 shadow-inner max-sm:h-64;
+  }
+
+  .portfolio-resume__viewer a,
+  .portfolio-resume__action {
+    @apply inline-flex w-fit rounded-xl bg-shell-ink px-4 py-2 font-roboto text-sm font-bold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-shell-accent/40;
+  }
+
+
+  @media (max-width: 640px) {
+    .menu-bar__app-name {
+      max-width: 8.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .menu-bar__status-icon,
+    .menu-bar__battery {
+      display: none;
+    }
+
+    .desktop-dock {
+      left: 0.5rem;
+      right: 0.5rem;
+      max-width: none;
+      transform: none !important;
+    }
+
+    .desktop-dock .dock-container {
+      justify-content: flex-start;
+      scrollbar-width: thin;
+    }
+
+    .window-wrapper {
+      left: 0.75rem !important;
+      right: 0.75rem;
+      top: 3.25rem !important;
+      width: auto;
+      max-height: calc(100dvh - 9rem);
+    }
+
+    .window-wrapper__titlebar h2 {
+      max-width: 11rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .portfolio-about__hero {
+      align-items: flex-start;
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 900px) {
+    .window-wrapper {
+      max-width: calc(100vw - 2rem);
+    }
+  }
+
+}
+
+@keyframes terminal-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
