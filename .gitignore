@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local agent/tool state
+.sisyphus/
+.codex
+
 # Playwright artifacts
 __MACOSX/
 test-results/
